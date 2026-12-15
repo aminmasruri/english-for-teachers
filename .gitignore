@@ -1,0 +1,12 @@
+# Local reference source files (not needed for GitHub Pages)
+Class-Talk-Revised-Edition.docx
+English_for_Teachers.pptx
+style.png
+
+# Temporary / cache files
+audio/samples/
+voice-preview.html
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

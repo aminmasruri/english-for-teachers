@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English for Teachers — Academic English &amp; Phrasebook</title>
+  <meta
+    name="description"
+    content="English for Teachers: interactive Academic English slide lessons and a bilingual classroom phrasebook with natural audio pronunciation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Phrasebook navigation">
+      <div class="sidebar-header">
+        <a href="#all" class="brand" id="brandHomeLink">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 9h8"></path>
+              <path d="M8 13h5"></path>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-title">English for Teachers</span>
+            <span class="brand-subtitle">Academic English &amp; Phrasebook</span>
+          </div>
+        </a>
+        <button
+          type="button"
+          id="closeSidebarBtn"
+          class="sidebar-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Quick Views -->
+        <div class="nav-group nav-group--quick">
+          <div class="nav-group-label">Quick Views</div>
+          <button type="button" class="nav-item active" data-view="all">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span class="nav-item-text">All Expressions</span>
+            </span>
+            <span class="nav-badge" id="allCountBadge">509</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="saved">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="nav-item-text">Saved / Bookmarks</span>
+            </span>
+            <span class="nav-badge" id="savedCountBadge">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="practice">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8"></path>
+                <path d="M12 18v3"></path>
+                <path d="M7 10h6"></path>
+                <path d="M7 13h4"></path>
+              </svg>
+              <span class="nav-item-text">Practice &amp; Flashcards</span>
+            </span>
+            <span class="nav-badge">3</span>
+          </button>
+        </div>
+
+        <!-- Academic English -->
+        <div class="nav-group nav-group--quick" id="academicNavGroup">
+          <div class="nav-group-label">Academic English</div>
+          <button type="button" class="nav-item" data-view="acad-def">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span class="nav-item-text">The Language of Definition</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-view="acad-desc">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span class="nav-item-text">The Language of Description</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-view="acad-math">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+              <span class="nav-item-text">The Language of Mathematical Operations</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="nav-group-label" style="margin-bottom:4px;">Phrasebook</div>
+
+        <!-- 3-Part Hierarchy -->
+        <div id="partsNavContainer" class="parts-nav-container">
+          <div class="part-group">
+            <div class="part-header">
+              <span class="part-tag">Part 1</span>
+              <div class="part-title">The Learning Session</div>
+            </div>
+            <button type="button" class="nav-item" data-view="1.1"><span class="nav-item-main"><span class="nav-sec-num">1.1</span><span class="nav-item-text">Starting &amp; Routines</span></span><span class="nav-badge">51</span></button>
+            <button type="button" class="nav-item" data-view="1.2"><span class="nav-item-main"><span class="nav-sec-num">1.2</span><span class="nav-item-text">Explaining &amp; Delivering Content</span></span><span class="nav-badge">83</span></button>
+            <button type="button" class="nav-item" data-view="1.3"><span class="nav-item-main"><span class="nav-sec-num">1.3</span><span class="nav-item-text">Questioning &amp; Feedback</span></span><span class="nav-badge">53</span></button>
+            <button type="button" class="nav-item" data-view="1.4"><span class="nav-item-main"><span class="nav-sec-num">1.4</span><span class="nav-item-text">Classroom Management &amp; Behaviour</span></span><span class="nav-badge">23</span></button>
+            <button type="button" class="nav-item" data-view="1.5"><span class="nav-item-main"><span class="nav-sec-num">1.5</span><span class="nav-item-text">Visuals, Board &amp; Materials</span></span><span class="nav-badge">40</span></button>
+            <button type="button" class="nav-item" data-view="1.6"><span class="nav-item-main"><span class="nav-sec-num">1.6</span><span class="nav-item-text">Wrapping Up &amp; Homework</span></span><span class="nav-badge">20</span></button>
+          </div>
+
+          <div class="part-group">
+            <div class="part-header">
+              <span class="part-tag">Part 2</span>
+              <div class="part-title">Specific Teaching Contexts</div>
+            </div>
+            <button type="button" class="nav-item" data-view="2.1"><span class="nav-item-main"><span class="nav-sec-num">2.1</span><span class="nav-item-text">First Day &amp; Course Overview</span></span><span class="nav-badge">22</span></button>
+            <button type="button" class="nav-item" data-view="2.2"><span class="nav-item-main"><span class="nav-sec-num">2.2</span><span class="nav-item-text">Group Work &amp; Active Learning</span></span><span class="nav-badge">33</span></button>
+            <button type="button" class="nav-item" data-view="2.3"><span class="nav-item-main"><span class="nav-sec-num">2.3</span><span class="nav-item-text">Laboratory &amp; Practical Work</span></span><span class="nav-badge">19</span></button>
+            <button type="button" class="nav-item" data-view="2.4"><span class="nav-item-main"><span class="nav-sec-num">2.4</span><span class="nav-item-text">Tech, Computers &amp; Online Class</span></span><span class="nav-badge">19</span></button>
+            <button type="button" class="nav-item" data-view="2.5"><span class="nav-item-main"><span class="nav-sec-num">2.5</span><span class="nav-item-text">Projects &amp; Assignments</span></span><span class="nav-badge">13</span></button>
+            <button type="button" class="nav-item" data-view="2.6"><span class="nav-item-main"><span class="nav-sec-num">2.6</span><span class="nav-item-text">Exams &amp; Assessments</span></span><span class="nav-badge">39</span></button>
+            <button type="button" class="nav-item" data-view="2.7"><span class="nav-item-main"><span class="nav-sec-num">2.7</span><span class="nav-item-text">Subject-Specific Expressions</span></span><span class="nav-badge">37</span></button>
+          </div>
+
+          <div class="part-group">
+            <div class="part-header">
+              <span class="part-tag">Part 3</span>
+              <div class="part-title">Outside the Classroom &amp; School Life</div>
+            </div>
+            <button type="button" class="nav-item" data-view="3.1"><span class="nav-item-main"><span class="nav-sec-num">3.1</span><span class="nav-item-text">Corridors, Common Areas &amp; Emergencies</span></span><span class="nav-badge">20</span></button>
+            <button type="button" class="nav-item" data-view="3.2"><span class="nav-item-main"><span class="nav-sec-num">3.2</span><span class="nav-item-text">One-on-One &amp; Student Well-Being</span></span><span class="nav-badge">10</span></button>
+            <button type="button" class="nav-item" data-view="3.3"><span class="nav-item-main"><span class="nav-sec-num">3.3</span><span class="nav-item-text">Parent-Teacher Communication</span></span><span class="nav-badge">8</span></button>
+            <button type="button" class="nav-item" data-view="3.4"><span class="nav-item-main"><span class="nav-sec-num">3.4</span><span class="nav-item-text">Colleagues &amp; School Staff</span></span><span class="nav-badge">7</span></button>
+            <button type="button" class="nav-item" data-view="3.5"><span class="nav-item-main"><span class="nav-sec-num">3.5</span><span class="nav-item-text">Field Trips, Ceremonies &amp; School Events</span></span><span class="nav-badge">12</span></button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <img src="logo_myin.png" alt="MyInspiraNotes logo" class="sidebar-footer-logo" />
+        <div class="sidebar-footer-copy">
+          <span class="sidebar-footer-brand">English for Teachers</span>
+          <span class="sidebar-footer-text">&copy; MyInspiraNotes</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrapper">
+      <!-- Top Sticky Toolbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="openSidebarBtn"
+            class="menu-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search English or Bahasa Indonesia..."
+              autocomplete="off"
+              aria-label="Search expressions in English or Bahasa Indonesia"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="search-clear-btn"
+              aria-label="Clear search"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="voice-control">
+            <label for="voiceSelect" class="voice-label">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span>Voice</span>
+            </label>
+            <select id="voiceSelect" class="voice-select" aria-label="Select pronunciation voice">
+              <option value="us-female">American — Female</option>
+              <option value="us-male">American — Male</option>
+              <option value="uk-female">British — Female</option>
+              <option value="uk-male">British — Male</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Speech Warning Banner (only shown if Web Speech API is unavailable) -->
+      <div id="speechWarning" class="speech-warning" role="alert" hidden>
+        Your browser does not support Web Speech audio pronunciation. Try Chrome, Edge, or Safari for built-in voice playback.
+      </div>
+
+      <!-- Main Content Container -->
+      <main id="mainContent" class="main-content">
+        <!-- Section Header -->
+        <section class="section-hero" id="sectionHero">
+          <div class="section-hero-top">
+            <div class="section-hero-meta">
+              <span id="sectionKicker" class="section-kicker" hidden></span>
+              <h1 id="sectionTitle" class="section-title" hidden></h1>
+              <p id="sectionDescription" class="section-description">
+                Click any English expression or its speaker icon to hear clear pronunciation at natural speaking speed.
+              </p>
+            </div>
+
+            <div class="section-hero-actions">
+              <button
+                type="button"
+                id="playSectionBtn"
+                class="btn-play-section"
+                aria-pressed="false"
+              >
+                <span class="btn-play-icon" aria-hidden="true">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <svg class="icon-stop" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+                  </svg>
+                </span>
+                <span id="playSectionLabel">Listen to Section</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-hero-bottom">
+            <div class="section-stats">
+              <span id="visibleCountPill" class="stat-pill">509 expressions</span>
+              <span id="searchScopeHint" class="search-scope-hint" hidden></span>
+            </div>
+            <div id="subsectionPills" class="subsection-pills" hidden></div>
+          </div>
+        </section>
+
+        <!-- Phrases Container -->
+        <div id="phrasesContainer" class="phrases-container" aria-live="polite">
+          <div class="loading-state">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading phrasebook expressions...</p>
+          </div>
+        </div>
+
+        <!-- Practice & Flashcards Studio -->
+        <section id="practiceStudio" class="practice-studio" aria-live="polite" hidden></section>
+
+        <!-- Academic English Interactive Lesson Slides -->
+        <section id="academicLesson" class="academic-lesson" aria-live="polite" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Subtle Toast for Copy / Bookmark Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/phrases.js"></script>
+  <script src="js/practice-data.js"></script>
+  <script src="js/academic-lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

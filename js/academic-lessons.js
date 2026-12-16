@@ -628,7 +628,7 @@
         <div class="slide-cover-wrap">
           <span class="slide-cover-kicker">Academic English &bull; CALP</span>
           <h1 class="slide-cover-title">The Language of Mathematical Operations</h1>
-          <p class="slide-cover-sub">Turn silent symbols (+, −, ×, ÷, ², ∛, log) into clear, natural spoken English for bilingual STEM classrooms.</p>
+          <p class="slide-cover-sub">Turn silent symbols (+, −, ×, ÷, ², ∛, log) into clear, natural spoken English for bilingual classrooms.</p>
         </div>
       `,
     },
@@ -932,6 +932,49 @@
     };
   }
 
+  function diagramPanel(label, description, shapes) {
+    return `
+      <div class="pptx-pillar" style="text-align:center">
+        <svg viewBox="0 0 180 104" width="100%" height="104" role="img" aria-label="${esc(description)}"
+          fill="none" stroke="var(--dark-blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          ${shapes}
+        </svg>
+        ${label}
+      </div>`;
+  }
+
+  function writingSlide(num, short, title, task, panels) {
+    return {
+      num, short, title, subtitle: task,
+      render: (lesson) => `
+        <div class="pptx-mini-stack">
+          <div class="pptx-pillars-3">
+            ${panels.map(([description, shapes], i) =>
+              diagramPanel(`<strong>Step ${i + 1}</strong>`, description, shapes)
+            ).join('')}
+          </div>
+          <label class="pptx-body" for="instructionDraft">Write one command per picture. Use transitions and specify how or where to act.</label>
+          <textarea class="pptx-box pptx-body" id="instructionDraft" data-instruction-draft="${num}"
+            rows="3" style="font-family:inherit;resize:vertical;min-height:100px" placeholder="First, …&#10;Next, …&#10;Finally, …">${esc(lesson.instructionDrafts[num] || '')}</textarea>
+        </div>`,
+    };
+  }
+
+  const square = '<rect x="50" y="12" width="80" height="80" fill="var(--brand-light)"/>';
+  const diagonal = '<path d="M50 92L130 12" stroke="var(--accent-magenta)" stroke-width="3"/>';
+  const pot = `
+    <path d="M50 44H130L120 97H60Z" fill="var(--accent-coral-soft)"/>
+    <path d="M54 56H126L119 94H61Z" fill="var(--accent-yellow-border)" stroke="none"/>`;
+  const seed = '<ellipse cx="90" cy="65" rx="6" ry="4" fill="var(--accent-green)" transform="rotate(-30 90 65)"/>';
+  const axes = `
+    <path d="M32 8V84H162"/>
+    <path d="M28 24H160M28 54H160" stroke="var(--brand-mid)" stroke-dasharray="4 4"/>
+    <g fill="var(--dark-blue)" stroke="none" font-size="13" text-anchor="middle">
+      <text x="19" y="89">0</text><text x="19" y="59">2</text><text x="19" y="29">4</text>
+      <text x="67" y="100">A</text><text x="125" y="100">B</text>
+    </g>`;
+  const barA = '<rect x="52" y="54" width="30" height="29" fill="var(--brand-primary)" stroke="none"/>';
+
   const INSTRUCTION_SLIDES = [
     {
       num: 1,
@@ -1034,7 +1077,41 @@
           <p class="pptx-body"><strong>Direction</strong> &bull; Move the marker <u>upwards</u>. Move the marker <u>towards the top of the chart</u>.</p>
         </div>`,
     },
-    subjectSlide(6, 'Mathematics', 'Mathematics • Mark a Number Line',
+    {
+      num: 6,
+      short: 'Adverbs of Manner',
+      title: 'How Should Students Perform the Action?',
+      subtitle: 'An adverb of manner tells us how to do something. Many end in –ly, but some, such as fast, do not.',
+      render: () => `
+        <div class="pptx-mini-stack">
+          <div class="pptx-pillars-3">
+            ${diagramPanel('<strong>Science • Speed</strong>', 'A spoon moving slowly around a bowl', `
+              <path d="M31 50Q41 94 90 94T149 50Z" fill="var(--brand-mid)"/>
+              <ellipse cx="90" cy="50" rx="59" ry="13" fill="var(--brand-light)"/>
+              <path d="M90 53L117 10" stroke-width="7"/>
+              <path d="M48 33C33 10 95 9 97 24L91 18M97 24L101 16" stroke="var(--accent-magenta)"/>`)}
+            ${diagramPanel('<strong>Art • Pressure</strong>', 'A pencil leaving a faint line', `
+              <path d="M20 82H158" stroke="var(--brand-mid)"/>
+              <path d="M94 82L99 63L146 16L160 30L113 77Z" fill="var(--accent-yellow)"/>
+              <path d="M99 63L113 77M136 26L150 40M94 82L100 76"/>`)}
+            ${diagramPanel('<strong>PE • Position</strong>', 'A person standing with head, shoulders and feet aligned', `
+              <path d="M63 8V94" stroke="var(--accent-magenta)" stroke-dasharray="4 4"/>
+              <circle cx="90" cy="17" r="10" fill="var(--accent-yellow)"/>
+              <path d="M90 28V60M74 57V35H106V57M82 93L90 60L98 93" stroke-width="5"/>
+              <path d="M50 96H130"/>`)}
+          </div>
+          <div class="pptx-pillars-3">
+            ${[['Mix', 'slowly'], ['Sketch the line', 'lightly'], ['Stand', 'straight']].map(([action, manner]) => `
+              <div class="pptx-sentence-row">
+                ${speakBtnHtml(null, action + ' ' + manner + '.')}
+                <p class="pptx-sentence-text">${action} <span class="hl-magenta">${manner}</span>.</p>
+              </div>`).join('')}
+          </div>
+          <p class="pptx-body"><strong>Verb + adverb</strong> &nbsp; Mix <span class="hl-magenta">slowly</span>.</p>
+          <p class="pptx-body"><strong>Verb + object + adverb</strong> &nbsp; Mix the ingredients <span class="hl-magenta">slowly</span>. Put the adverb after the object.</p>
+        </div>`,
+    },
+    subjectSlide(7, 'Mathematics', 'Mathematics • Mark a Number Line',
       'Ask students to use the distance between ticks to check the position of each number.',
       [
         ['First,', 'write', 'zero', 'under the middle tick'],
@@ -1049,7 +1126,7 @@
             </div>`).join('')}
         </div>
         <p class="pptx-body" style="text-align:center">← smaller &nbsp; &nbsp; larger →</p>`),
-    subjectSlide(7, 'Geography', 'Geography • Draw a Sketch Map',
+    subjectSlide(8, 'Geography', 'Geography • Draw a Sketch Map',
       'Give students a blank square map. Use compass directions to describe the position of each landmark.',
       [
         ['First,', 'mark', 'the school', 'in the centre of the map'],
@@ -1061,7 +1138,7 @@
           <strong style="grid-area:2/2;color:var(--accent-magenta)">■ School</strong>
           <strong style="grid-area:1/3/4/4;justify-self:center;writing-mode:vertical-rl;padding:12px 4px;background:var(--brand-mid);color:var(--dark-blue)">River</strong>
         </div>`),
-    subjectSlide(8, 'Science', 'Science • Label Two Liquid Layers',
+    subjectSlide(9, 'Science', 'Science • Label Two Liquid Layers',
       'Show students a diagram of oil and water after the liquids have settled. Ask them to label the layers.',
       [
         ['First,', 'draw', 'a horizontal line', 'across the middle of the beaker'],
@@ -1072,7 +1149,7 @@
           <div style="background:var(--accent-yellow);padding:24px"><strong>Oil</strong></div>
           <div style="background:var(--brand-mid);border-top:1px solid var(--dark-blue);padding:24px"><strong>Water</strong></div>
         </div>`),
-    subjectSlide(9, 'English', 'English • Mark the Parts of a Sentence',
+    subjectSlide(10, 'English', 'English • Mark the Parts of a Sentence',
       'Write “Birds build nests.” on the board. Ask students to identify who acts, the action, and its object.',
       [
         ['First,', 'draw', 'a line', 'under the subject'],
@@ -1085,7 +1162,7 @@
           <div><strong>[nests].</strong><p class="pptx-body" style="margin-top:20px">object</p></div>
         </div>`),
     {
-      num: 10,
+      num: 11,
       short: 'Teach It',
       title: 'Let Students Give the Instructions',
       subtitle: 'Choose a diagram from your subject. Keep it hidden from the student who will draw it.',
@@ -1111,6 +1188,27 @@
           </div>
         </div>`,
     },
+    writingSlide(12, 'Geometry Practice', 'Write Instructions • Geometry',
+      'Guide a classmate through this construction. Describe both endpoints and which half to shade.', [
+        ['An empty square', square],
+        ['A diagonal from the bottom left to the top right', square + diagonal],
+        ['The upper left triangle is shaded', square + '<path d="M51 13H129L51 91Z" fill="var(--brand-primary)" stroke="none"/>' + diagonal],
+      ]),
+    writingSlide(13, 'Science Practice', 'Write Instructions • Plant a Seed',
+      'Write a short procedure for a gardening club. Include an adverb to describe how to water the soil.', [
+        ['A flowerpot filled with soil just below the rim', pot],
+        ['A seed just below the soil surface', pot + seed],
+        ['A few drops of water falling onto the soil', pot + seed + `
+          <g fill="var(--brand-primary)" stroke="none">
+            <path d="M72 20q-12 18 0 18t0-18M91 6q-12 18 0 18t0-18M109 20q-12 18 0 18t0-18"/>
+          </g>`],
+      ]),
+    writingSlide(14, 'Graph Practice', 'Write Instructions • Compare Two Scores',
+      'Help a partner recreate this graph without seeing it. Specify the scale, the categories and the height of each bar.', [
+        ['Axes with categories A and B and a scale from zero to four in twos', axes],
+        ['A bar for A reaches two', axes + barA],
+        ['A second bar for B reaches four', axes + barA + '<rect x="110" y="24" width="30" height="59" fill="var(--accent-magenta)" stroke="none"/>'],
+      ]),
   ];
 
   window.CLASSTALK_ACADEMIC_DECKS = {

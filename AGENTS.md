@@ -10,7 +10,7 @@ It consists of two distinct modules plus an interactive practice studio:
    - *The Language of Definition* (`acad-def`)
    - *The Language of Description* (`acad-desc`)
    - *The Language of Mathematical Operations* (`acad-math`)
-   - *The Language of Instruction* (`acad-instruction`) — Imperatives, transitions, place adverbs and prepositions, illustrated subject examples, and paired student practice.
+   - *The Language of Instruction* (`acad-instruction`) — Imperatives, transitions, adverbs of manner and place, prepositions, illustrated examples, and three diagram-based writing tasks. Drafts live in `state.lesson.instructionDrafts` until the page reloads.
 2. **Phrasebook (BICS / Classroom English):**
    - Strictly **3 Parts, 18 Sections (`1.1`–`3.5`), 509 bilingual expressions** (English & Bahasa Indonesia).
 3. **Practice & Flashcards (`practice`):**

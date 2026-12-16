@@ -1410,31 +1410,63 @@
      Academic English Slide Deck Renderer
      =========================== */
 
-  function slideGeoMotifSvg() {
+  function slideGeoMotifSvg(isCover) {
+    if (isCover) {
+      return `
+        <svg class="slide-geo-motif slide-geo-motif--cover" viewBox="0 0 340 280" fill="none" aria-hidden="true">
+          <!-- Subtle architectural STEM grid lines -->
+          <g stroke="#d8e5ee" stroke-width="1" opacity="0.7">
+            <line x1="60" y1="0" x2="60" y2="280" />
+            <line x1="130" y1="0" x2="130" y2="280" />
+            <line x1="200" y1="0" x2="200" y2="280" />
+            <line x1="270" y1="0" x2="270" y2="280" />
+            <line x1="20" y1="70" x2="340" y2="70" />
+            <line x1="20" y1="140" x2="340" y2="140" />
+            <line x1="20" y1="210" x2="340" y2="210" />
+            <line x1="130" y1="140" x2="200" y2="210" />
+            <line x1="200" y1="140" x2="130" y2="210" />
+          </g>
+          <!-- Full Bauhaus cover motif -->
+          <path d="M130 0 A70 70 0 0 1 200 70" stroke="#cbe4f2" stroke-width="1.5" />
+          <path d="M200 70 A70 70 0 0 0 130 140 A70 70 0 0 0 200 70" stroke="#cbe4f2" stroke-width="1.5" />
+          <path d="M200 0 L200 70 L270 70 A70 70 0 0 0 200 0 Z" fill="#20719c" />
+          <path d="M270 0 A70 70 0 0 0 340 70" stroke="#d95f2b" stroke-width="2" />
+          <rect x="200" y="70" width="70" height="70" fill="#20719c" />
+          <path d="M200 70 L270 70 L270 140 A70 70 0 0 1 200 70 Z" fill="#0c354d" />
+          <path d="M270 70 L340 70 L340 140 A70 70 0 0 1 270 70 Z" fill="#b8296b" opacity="0.88" />
+          <rect x="200" y="140" width="70" height="70" fill="#cbe4f2" />
+          <path d="M270 140 L340 140 L340 210 A70 70 0 0 0 270 140 Z" fill="#d95f2b" opacity="0.88" />
+        </svg>
+      `;
+    }
+
+    // Minimal horizontal top-right accent strip with fading grid lines for content slides
     return `
-      <svg class="slide-geo-motif" viewBox="0 0 340 280" fill="none" aria-hidden="true">
-        <!-- Subtle architectural STEM grid lines -->
-        <g stroke="#d8e5ee" stroke-width="1" opacity="0.7">
-          <line x1="60" y1="0" x2="60" y2="280" />
-          <line x1="130" y1="0" x2="130" y2="280" />
-          <line x1="200" y1="0" x2="200" y2="280" />
-          <line x1="270" y1="0" x2="270" y2="280" />
-          <line x1="20" y1="70" x2="340" y2="70" />
-          <line x1="20" y1="140" x2="340" y2="140" />
-          <line x1="20" y1="210" x2="340" y2="210" />
-          <line x1="130" y1="140" x2="200" y2="210" />
-          <line x1="200" y1="140" x2="130" y2="210" />
-        </g>
-        <!-- Geometric Bauhaus arcs & tiles in Class-Talk palette -->
-        <path d="M130 0 A70 70 0 0 1 200 70" stroke="#cbe4f2" stroke-width="1.5" />
-        <path d="M200 70 A70 70 0 0 0 130 140 A70 70 0 0 0 200 70" stroke="#cbe4f2" stroke-width="1.5" />
-        <path d="M200 0 L200 70 L270 70 A70 70 0 0 0 200 0 Z" fill="#20719c" />
-        <path d="M270 0 A70 70 0 0 0 340 70" stroke="#d95f2b" stroke-width="2" />
-        <rect x="200" y="70" width="70" height="70" fill="#20719c" />
-        <path d="M200 70 L270 70 L270 140 A70 70 0 0 1 200 70 Z" fill="#0c354d" />
-        <path d="M270 70 L340 70 L340 140 A70 70 0 0 1 270 70 Z" fill="#b8296b" opacity="0.88" />
-        <rect x="200" y="140" width="70" height="70" fill="#cbe4f2" />
-        <path d="M270 140 L340 140 L340 210 A70 70 0 0 0 270 140 Z" fill="#d95f2b" opacity="0.88" />
+      <svg class="slide-geo-motif slide-geo-motif--content" viewBox="0 0 420 88" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gridFadeLeft" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d8e5ee" stop-opacity="0" />
+            <stop offset="55%" stop-color="#d8e5ee" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#d8e5ee" stop-opacity="0.9" />
+          </linearGradient>
+          <linearGradient id="gridFadeDown" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8e5ee" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#d8e5ee" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Fading horizontal & vertical guide lines -->
+        <line x1="0" y1="44" x2="420" y2="44" stroke="url(#gridFadeLeft)" stroke-width="1" />
+        <line x1="80" y1="84" x2="420" y2="84" stroke="url(#gridFadeLeft)" stroke-width="1" opacity="0.55" />
+        <line x1="200" y1="0" x2="200" y2="88" stroke="url(#gridFadeDown)" stroke-width="1" />
+        <line x1="256" y1="0" x2="256" y2="88" stroke="url(#gridFadeDown)" stroke-width="1" />
+        <line x1="312" y1="0" x2="312" y2="88" stroke="url(#gridFadeDown)" stroke-width="1" />
+        <line x1="368" y1="0" x2="368" y2="88" stroke="url(#gridFadeDown)" stroke-width="1" />
+        <!-- Minimal single-row horizontal geometric accents -->
+        <path d="M256 0 A44 44 0 0 0 300 44" stroke="#cbe4f2" stroke-width="1.5" />
+        <rect x="312" y="0" width="56" height="44" fill="#cbe4f2" opacity="0.65" />
+        <path d="M312 0 L368 0 L368 44 A44 44 0 0 1 324 0 Z" fill="#20719c" />
+        <path d="M368 0 L420 0 L420 44 A44 44 0 0 1 376 0 Z" fill="#b8296b" opacity="0.88" />
+        <path d="M376 44 L420 44 L420 68 A24 24 0 0 0 396 44 Z" fill="#d95f2b" opacity="0.85" />
       </svg>
     `;
   }
@@ -1448,18 +1480,21 @@
     const slide = deck.slides[idx];
 
     const navHtml = `
-      <div class="lesson-nav-bar" role="tablist" aria-label="${escapeAttr(deck.name)} slides">
-        ${deck.slides
-          .map(
-            (s, i) => `
-          <button type="button" class="lesson-slide-tab${i === idx ? ' is-active' : ''}" data-lesson-slide="${i}" role="tab" aria-selected="${i === idx}">
-            <span class="lesson-tab-num">${s.num}</span>
-            <span class="lesson-tab-label">${escapeHtml(s.short)}</span>
-          </button>
-        `
-          )
-          .join('')}
-      </div>
+      <nav class="lesson-nav-dock" role="tablist" aria-label="${escapeAttr(deck.name)} slide navigation">
+        <span class="lesson-nav-dock-label">Slides</span>
+        <div class="lesson-nav-bar">
+          ${deck.slides
+            .map(
+              (s, i) => `
+            <button type="button" class="lesson-slide-tab${i === idx ? ' is-active' : ''}" data-lesson-slide="${i}" role="tab" aria-selected="${i === idx}" title="Slide ${s.num}: ${escapeAttr(s.short)}">
+              <span class="lesson-tab-num">${s.num}</span>
+              <span class="lesson-tab-label">${escapeHtml(s.short)}</span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      </nav>
     `;
 
     const slideBody = slide.render(state.lesson, {
@@ -1480,8 +1515,8 @@
       `;
 
     const slideCardHtml = `
-      <div class="slide-deck-card">
-        ${slideGeoMotifSvg()}
+      <div class="slide-deck-card${slide.isCover ? ' slide-deck-card--cover' : ' slide-deck-card--content'}">
+        ${slideGeoMotifSvg(Boolean(slide.isCover))}
         ${headerHtml}
         <div class="slide-body-stage${slide.isCover ? '' : ' slide-body-stage--top'}">
           ${slideBody}
@@ -1502,7 +1537,8 @@
       </div>
     `;
 
-    dom.academicLesson.innerHTML = navHtml + slideCardHtml;
+    // Render slide card first, then stylized slide navigation dock underneath
+    dom.academicLesson.innerHTML = slideCardHtml + navHtml;
   }
 
   /* ===========================

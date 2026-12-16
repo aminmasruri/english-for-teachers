@@ -130,6 +130,8 @@
       exampleIndex: 0,
       revealedAdj: {},
       revealedMath: {},
+      equationIndex: 0,
+      equationStep: 0,
     },
   };
 
@@ -679,6 +681,8 @@
         state.lesson.exampleIndex = 0;
         state.lesson.revealedAdj = {};
         state.lesson.revealedMath = {};
+        state.lesson.equationIndex = 0;
+        state.lesson.equationStep = 0;
       }
     }
     state.activeView = viewId;
@@ -1817,6 +1821,16 @@
 
     // Academic Lesson slide interactions (delegated)
     dom.academicLesson.addEventListener('click', (e) => {
+      const equationButton = e.target.closest('[data-equation-index], [data-equation-step]');
+      if (equationButton) {
+        stopPlayback();
+        const { equationIndex, equationStep } = equationButton.dataset;
+        if (equationIndex !== undefined) state.lesson.equationIndex = Number(equationIndex);
+        state.lesson.equationStep = Number(equationStep ?? 0);
+        renderAcademicDeck();
+        return;
+      }
+
       const answerButton = e.target.closest('[aria-controls="instructionAnswers"]');
       if (answerButton) {
         const answers = document.getElementById('instructionAnswers');

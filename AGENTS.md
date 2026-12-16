@@ -9,7 +9,7 @@ It consists of two distinct modules plus an interactive practice studio:
 1. **Academic English (CALP Slide Decks):**
    - *The Language of Definition* (`acad-def`)
    - *The Language of Description* (`acad-desc`)
-   - *The Language of Mathematical Operations* (`acad-math`)
+   - *The Language of Mathematical Operations* (`acad-math`) — Includes percent and percentage and step-by-step speaking practice. The new examples use inline Web Speech. Equation prompts are in `EQUATION_PROMPTS`.
    - *The Language of Instruction* (`acad-instruction`) — Imperatives, transitions, adverbs of manner and place, prepositions, illustrated examples, and three diagram-based writing tasks with sample answers hidden by default.
 2. **Phrasebook (BICS / Classroom English):**
    - Strictly **3 Parts, 18 Sections (`1.1`–`3.5`), 509 bilingual expressions** (English & Bahasa Indonesia).

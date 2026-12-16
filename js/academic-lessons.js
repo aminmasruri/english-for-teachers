@@ -574,7 +574,7 @@
   ];
 
   /* =========================================================
-     MODULE 3: THE LANGUAGE OF MATHEMATICAL OPERATIONS (11 Slides)
+     MODULE 3: THE LANGUAGE OF MATHEMATICAL OPERATIONS (13 Slides)
      ========================================================= */
   const WORKED_EXAMPLES = [
     {
@@ -602,7 +602,7 @@
       steps: [
         { tag: 'Start', eq: 'x² / 2 = 8', sub: 'Goal: isolate x²', phraseId: 'p-554' },
         { tag: 'Step 1', eq: 'x² = 16', sub: 'Clear the fraction', phraseId: 'p-549' },
-        { tag: 'Step 2', eq: '√(x²) = ±√16', sub: '⇒ x = ±4', phraseId: 'p-553' },
+        { tag: 'Step 2', eq: 'x = ±√16', sub: '⇒ x = ±4', phraseId: 'p-553' },
         { tag: 'Recall', eq: '√16 = 4', sub: 'Principal root', phraseId: 'p-547' },
       ],
     },
@@ -617,6 +617,64 @@
     { prompt: 'Narrate: <strong>3x = 9 &rarr; x = 3</strong> and <strong>10ˣ = 100 &rarr; log</strong>', hint: 'Divide both sides... / Take the logarithm...', answers: [{ pid: 'p-548', text: 'Divide both sides by three.' }, { pid: 'p-552', text: 'Take the logarithm of both sides.' }] },
   ];
 
+  function spokenMath(text) {
+    return `<div class="pptx-sentence-row">
+      ${speakBtnHtml(null, text)}
+      <p class="pptx-sentence-text">${esc(text)}</p>
+    </div>`;
+  }
+
+  const EQUATION_PROMPTS = [
+    [
+      '2x + 6 = 16',
+      ['2x = 10', 'Subtract six from both sides to leave two x on the left.'],
+      ['x = 5', 'Divide both sides by two to get x equals five.'],
+      ['2(5) + 6 = 16', 'Substitute five for x. Ten plus six equals sixteen, so the solution checks out.'],
+    ],
+    [
+      '5x − 4 = 2x + 8',
+      ['3x − 4 = 8', 'Subtract two x from both sides to collect the variable terms on the left.'],
+      ['3x = 12', 'Add four to both sides to isolate three x.'],
+      ['x = 4', 'Divide both sides by three. This gives us x equals four.'],
+      ['5(4) − 4 = 2(4) + 8', 'Substitute four for x. Both sides equal sixteen.'],
+    ],
+    [
+      'x² + 5 = 30',
+      ['x² = 25', 'Subtract five from both sides. That leaves x squared equals twenty-five.'],
+      ['x = ±5', 'Both five and negative five square to twenty-five, so there are two solutions.'],
+      ['5² + 5 = 30  and  (−5)² + 5 = 30', 'Check each solution in the original equation. In both cases, twenty-five plus five equals thirty.'],
+    ],
+  ];
+
+  function renderEquationPractice({ equationIndex, equationStep }) {
+    const [start, ...steps] = EQUATION_PROMPTS[equationIndex];
+    const [result, sample] = steps[equationStep];
+    const before = equationStep === 0 ? start : steps[equationStep - 1][0];
+    return `
+      <div class="example-switcher">
+        ${EQUATION_PROMPTS.map(([equation], index) => `
+          <button type="button" class="example-pill${index === equationIndex ? ' is-active' : ''}"
+            aria-pressed="${index === equationIndex}" data-equation-index="${index}">${esc(equation)}</button>
+        `).join('')}
+      </div>
+      <div class="pptx-mini-stack">
+        <div class="math-hero-banner" style="margin-bottom:0">
+          <span class="math-hero-eq" style="font-size:clamp(1.25rem,2.3vw,2rem)">${esc(before)} &rarr; <span class="math-hero-eq--accent">${esc(result)}</span></span>
+        </div>
+        <div class="example-switcher">
+          <button type="button" class="practice-btn-ghost" data-equation-step="0">Restart</button>
+          <button type="button" class="practice-btn-ghost" data-equation-step="${equationStep - 1}" ${equationStep === 0 ? 'disabled' : ''}>Previous step</button>
+          <strong class="pptx-body">Step ${equationStep + 1} of ${steps.length}</strong>
+          <button type="button" class="practice-btn-ghost" data-equation-step="${equationStep + 1}" ${equationStep === steps.length - 1 ? 'disabled' : ''}>Next step</button>
+        </div>
+        <p class="pptx-lead">${equationStep === steps.length - 1 ? 'How would you explain this check to your students?' : 'What changed? Explain the operation and why it works.'}</p>
+        <details>
+          <summary class="practice-btn-ghost" style="display:list-item;width:fit-content">Sample explanation</summary>
+          ${spokenMath(sample)}
+        </details>
+      </div>`;
+  }
+
   const MATH_SLIDES = [
     {
       num: 1,
@@ -628,7 +686,7 @@
         <div class="slide-cover-wrap">
           <span class="slide-cover-kicker">Academic English &bull; CALP</span>
           <h1 class="slide-cover-title">The Language of Mathematical Operations</h1>
-          <p class="slide-cover-sub">Turn silent symbols (+, −, ×, ÷, ², ∛, log) into clear, natural spoken English for bilingual classrooms.</p>
+          <p class="slide-cover-sub">Turn silent symbols (+, −, ×, ÷, %, ², ∛, log) into clear, natural spoken English for bilingual classrooms.</p>
         </div>
       `,
     },
@@ -694,6 +752,36 @@
     },
     {
       num: 5,
+      short: 'Percent',
+      title: 'When Do We Say Percent or Percentage?',
+      subtitle: 'Percent means “out of a hundred”. A percentage is a proportion expressed in hundredths.',
+      render: () => `
+        <div class="pptx-mini-stack">
+          <div class="pptx-two-col">
+            <div class="pptx-box">
+              <div class="pptx-box-label">Number + percent</div>
+              <p class="pptx-body">Read % as <strong>percent</strong> after a number.</p>
+              <p class="pptx-lead">12.5% → twelve point five percent</p>
+              ${spokenMath('Twelve point five percent of eighty is ten.')}
+            </div>
+            <div class="pptx-box">
+              <div class="pptx-box-label">Percentage as a noun</div>
+              <p class="pptx-body">Use <strong>percentage</strong> to ask about a share or describe its size.</p>
+              <p class="pptx-lead">a small percentage of the class</p>
+              ${spokenMath('What percentage of the class walked to school?')}
+            </div>
+          </div>
+          <div class="pptx-box pptx-box--soft">
+            <div class="pptx-box-label">10 out of 40 students walked to school</div>
+            <div style="background:var(--brand-mid);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:8px">
+              <div style="width:25%;background:var(--brand-primary);color:var(--bg-main);text-align:center">25%</div>
+            </div>
+            <p class="pptx-body"><strong>10 ÷ 40 × 100 = 25</strong> &nbsp; “Twenty-five percent of the class walked to school.”</p>
+          </div>
+        </div>`,
+    },
+    {
+      num: 6,
       short: 'Powers',
       title: 'How to Say Powers & Exponents',
       subtitle: 'Special names for ² (squared) and ³ (cubed); use "to the power of" for everything else.',
@@ -712,7 +800,7 @@
       `,
     },
     {
-      num: 6,
+      num: 7,
       short: 'Roots',
       title: 'Square Root, Cube Root, Fourth Root & nth Root',
       subtitle: 'Pronouncing radical expressions clearly from square roots up to general nth roots.',
@@ -730,7 +818,7 @@
       `,
     },
     {
-      num: 7,
+      num: 8,
       short: '+ & −',
       title: 'Expressing Addition & Subtraction',
       subtitle: 'Three natural ways to say every equation: direct verb, formal noun, and conditional.',
@@ -758,7 +846,7 @@
       `,
     },
     {
-      num: 8,
+      num: 9,
       short: '× & ÷',
       title: 'Expressing Multiplication & Division',
       subtitle: 'Pair everyday verbs (times, divided by) with academic nouns (product, quotient).',
@@ -786,7 +874,7 @@
       `,
     },
     {
-      num: 9,
+      num: 10,
       short: 'Equations',
       title: 'In Action: Solving Equations Step by Step',
       subtitle: 'Annotated whiteboard examples — click any step to hear the teacher narration.',
@@ -832,7 +920,14 @@
       },
     },
     {
-      num: 10,
+      num: 11,
+      short: 'Explain Each Step',
+      title: 'Practice • Explain Each Step Aloud',
+      subtitle: 'Choose an equation. Ask a teacher to explain the change before revealing the sample explanation.',
+      render: renderEquationPractice,
+    },
+    {
+      num: 12,
       short: 'Across Subjects',
       title: 'Mathematical Language Across the Curriculum',
       subtitle: 'Clear math English supports STEM, social sciences, and sports lessons alike.',
@@ -851,7 +946,7 @@
       `,
     },
     {
-      num: 11,
+      num: 13,
       short: "Let's Practice",
       title: "Let's Practice: Say It Like a Math Teacher",
       subtitle: 'Speak each answer aloud first, then click Reveal to check and listen.',

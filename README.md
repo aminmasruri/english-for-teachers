@@ -11,7 +11,7 @@ An interactive static web application for Indonesian and bilingual-school teache
 ### 1. Academic English (Interactive Slide Decks)
 - **The Language of Definition** — BICS vs. CALP and 3 core academic definition patterns with cross-subject examples.
 - **The Language of Description** — Definition vs. Description, key vocabulary, sentence patterns, organizational patterns, visual diagrams, and an interactive adjective-upgrade exercise.
-- **The Language of Mathematical Operations** — Visual slides covering decimals, fractions, powers, roots (square, cube, fourth, and *n*th root), operations (+, −, ×, ÷), annotated step-by-step worked equations, and interactive practice.
+- **The Language of Mathematical Operations** — Visual slides covering decimals, fractions, percent and percentage, powers, roots, arithmetic, and worked equations. Teachers can practise explaining three equations one step at a time and reveal a spoken model for each step.
 - **The Language of Instruction** — Imperatives, transitions, adverbs of manner, and expressions of place and direction. Teachers can write instructions from three illustrated sequences covering geometry, planting a seed, and drawing a graph, then reveal sample answers for comparison.
 
 ### 2. Classroom & School Phrasebook

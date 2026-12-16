@@ -903,17 +903,33 @@
   /* =========================================================
      MODULE 4: THE LANGUAGE OF INSTRUCTION
      ========================================================= */
-  function renderInstructionExamples(examples) {
-    return `
-      <div class="pptx-sentence-list">
-        ${examples.map((example) => `
-          <div class="pptx-sentence-row">
-            ${speakBtnHtml(null, example)}
-            <p class="pptx-sentence-text">${esc(example)}</p>
+  function instructionRows(lines) {
+    return `<div class="pptx-sentence-list">${lines.map(([start, verb, object, place]) => {
+      const spoken = [start, verb, object, place].filter(Boolean).join(' ') + '.';
+      return `
+        <div class="pptx-sentence-row">
+          ${speakBtnHtml(null, spoken)}
+          <p class="pptx-sentence-text"><span class="hl-blue">${esc(start)}</span>
+            <strong class="hl-magenta">${esc(verb)}</strong>${object ? ' ' + esc(object) : ''}${place ? ' <u>' + esc(place) + '</u>' : ''}.</p>
+        </div>`;
+    }).join('')}</div>`;
+  }
+
+  function subjectSlide(num, short, title, subtitle, steps, caption, diagram) {
+    return {
+      num, short, title, subtitle,
+      render: () => `
+        <div class="pptx-two-col">
+          ${instructionRows(steps)}
+          <div class="pptx-box">
+            <div class="pptx-box-label">${esc(caption)}</div>
+            ${diagram}
           </div>
-        `).join('')}
-      </div>
-    `;
+        </div>
+        <p class="pptx-body" style="margin-top:12px"><span class="hl-blue">Transition</span> &nbsp; + &nbsp;
+          <span class="hl-magenta">base verb</span> &nbsp; + &nbsp; object &nbsp; + &nbsp; <u>place or direction</u></p>
+      `,
+    };
   }
 
   const INSTRUCTION_SLIDES = [
@@ -926,159 +942,174 @@
         <div class="slide-cover-wrap">
           <span class="slide-cover-kicker">Academic English &bull; CALP</span>
           <h1 class="slide-cover-title">The Language of Instruction</h1>
-          <p class="slide-cover-sub">Give clear step-by-step instructions and teach students to write, deliver, and revise procedures of their own.</p>
+          <p class="slide-cover-sub">Give step-by-step instructions in English. Help students use the same patterns to guide a classmate through a task in your subject.</p>
         </div>
       `,
     },
     {
       num: 2,
-      short: 'Plan a Procedure',
-      title: 'Plan a Procedure Others Can Follow',
-      subtitle: 'State what to make or do, what learners need, and how they can check the result.',
+      short: 'Imperatives',
+      title: 'Start With the Base Verb',
+      subtitle: 'In an imperative, the listener is the understood subject. Usually, leave out “you”.',
       render: () => `
-        <div class="pptx-two-col">
-          <div class="pptx-box pptx-box--soft">
-            <div class="pptx-box-label">Procedure Checklist</div>
-            <ol class="pptx-body">
-              <li>Name the goal or final product.</li>
-              <li>List the materials and any setup.</li>
-              <li>Put the actions in the order they must happen.</li>
-              <li>Describe what a finished result should look like.</li>
-            </ol>
+        <div class="pptx-mini-stack">
+          <div class="pptx-two-col">
+            <div class="pptx-box">
+              <div class="pptx-box-label">Statement &bull; Subject + verb + object</div>
+              <p class="pptx-lead"><strong>You</strong> draw a circle.</p>
+              <p class="pptx-body">This describes what someone does.</p>
+            </div>
+            <div class="pptx-box pptx-box--soft">
+              <div class="pptx-box-label">Instruction &bull; Base verb + object</div>
+              <p class="pptx-lead"><span class="hl-magenta">Draw</span> a circle.</p>
+              <p class="pptx-body">The verb tells the listener what to do.</p>
+            </div>
           </div>
-          <div class="pptx-box">
-            <div class="pptx-box-label">Example &bull; Bar Graph</div>
-            <p class="pptx-body"><strong>Goal</strong> &mdash; Compare survey results in a bar graph.</p>
-            <p class="pptx-body"><strong>Materials</strong> &mdash; A tally table, graph paper, a pencil, and a ruler.</p>
-            <p class="pptx-body"><strong>Success check</strong> &mdash; Each bar matches its tally, and both axes have labels.</p>
-          </div>
-        </div>
-      `,
+          <p class="pptx-body">Some verbs stand alone. To tell students what to avoid, use <strong>do not + base verb</strong>.</p>
+          ${instructionRows([['', 'Listen'], ['', 'Do not erase', 'the circle']])}
+        </div>`,
     },
     {
       num: 3,
-      short: 'Action Verbs',
-      title: 'Start Each Step With an Action Verb',
-      subtitle: 'Use the base form of the verb. Give each step one main action and name exactly what it acts on.',
+      short: 'Sentence Pattern',
+      title: 'Build an Instruction One Phrase at a Time',
+      subtitle: 'Start with the action. Add what to act on, where to do it, and when it comes in the sequence.',
       render: () => `
-        <div class="pptx-box pptx-box--soft">
-          <div class="pptx-box-label">Imperative &bull; Verb + Object + Detail</div>
-          ${renderInstructionExamples([
-            'Draw two axes on the graph paper.',
-            'Label the vertical axis “Number of votes.”',
-            'Record the length in centimetres.',
-            'Do not round the answer until the final step.',
+        <div class="pptx-mini-stack">
+          <div class="pptx-pillars-4">
+            <div class="pptx-pillar"><strong>When?</strong><span>Transition</span></div>
+            <div class="pptx-pillar"><strong>Do what?</strong><span>Base verb</span></div>
+            <div class="pptx-pillar"><strong>What?</strong><span>Object</span></div>
+            <div class="pptx-pillar"><strong>Where?</strong><span>Place phrase</span></div>
+          </div>
+          ${instructionRows([
+            ['', 'Write', 'the date'],
+            ['', 'Write', 'the date', 'at the top of the page'],
+            ['First,', 'write', 'the date', 'at the top of the page'],
           ])}
-        </div>
-      `,
+          <p class="pptx-body">Say the last instruction again. Replace <strong>the date</strong> with your topic and choose a new location.</p>
+        </div>`,
     },
     {
       num: 4,
-      short: 'Link Steps',
-      title: 'Show Order, Timing, and Conditions',
-      subtitle: 'Use sequence markers to guide the listener. Add a time or condition where it affects what to do.',
+      short: 'Transitions',
+      title: 'Guide Students From One Step to the Next',
+      subtitle: 'Put a transition before the command. Pause briefly after it when you speak.',
       render: () => `
-        <div class="pptx-two-col">
-          <div class="pptx-box pptx-box--soft">
-            <div class="pptx-box-label">Sequence</div>
-            ${renderInstructionExamples([
-              'First, read the question.',
-              'Next, underline the key information.',
-              'Then, write your calculation.',
-              'Finally, check your answer.',
-            ])}
+        <div class="pptx-mini-stack">
+          <div class="pptx-two-col">
+            <div class="pptx-box">
+              <div class="pptx-box-label">First or firstly</div>
+              <p class="pptx-body"><strong>First</strong> is common in spoken instructions. <strong>Firstly</strong> introduces a more formal list, often followed by <strong>secondly</strong>.</p>
+              <p class="pptx-lead">Firstly, identify the two variables.</p>
+            </div>
+            <div class="pptx-box pptx-box--soft">
+              <div class="pptx-box-label">Initially &bull; At the beginning</div>
+              <p class="pptx-body">Use <strong>initially</strong> for a starting condition that will change later.</p>
+              <p class="pptx-lead">Initially, keep the lid on. After a minute, remove it.</p>
+            </div>
           </div>
-          <div class="pptx-box">
-            <div class="pptx-box-label">Timing and Conditions</div>
-            ${renderInstructionExamples([
-              'Before you measure the line, align the zero mark with one end.',
-              'Wait until the timer rings.',
-              'If the values differ, measure the line again.',
-            ])}
-          </div>
-        </div>
-      `,
+          ${instructionRows([['First,', 'read', 'the question'], ['Next,', 'underline', 'the variables'], ['Finally,', 'compare', 'your answers']])}
+        </div>`,
     },
     {
       num: 5,
-      short: 'Worked Model',
-      title: 'Model a Complete Procedure',
-      subtitle: 'Use a completed example to show the goal. Then demonstrate each action as you say it.',
+      short: 'Place & Direction',
+      title: 'Tell Students Where to Act',
+      subtitle: 'A place adverb can stand alone. A preposition introduces a reference point, such as a line or a box.',
       render: () => `
-        <div class="pptx-box">
-          <div class="pptx-box-label">Turn a Tally Table Into a Bar Graph</div>
-          ${renderInstructionExamples([
-            'First, draw a horizontal axis and a vertical axis.',
-            'Next, write the category names along the horizontal axis.',
-            'Mark the number of votes on the vertical axis in equal intervals, starting at zero.',
-            'Then, draw one bar per category up to its total in the tally table.',
-            'Finally, label both axes and give the graph a title.',
-          ])}
-          <p class="pptx-body"><strong>Check</strong> &mdash; Point to each bar and compare its height with the tally.</p>
-        </div>
-      `,
+        <div class="pptx-mini-stack">
+          <div class="pptx-two-col">
+            <div class="pptx-box">
+              <div class="pptx-box-label">Verb + object + adverb</div>
+              <p class="pptx-body">Point to the location as you speak.</p>
+              ${instructionRows([['', 'Write', 'your name', 'here'], ['', 'Draw', 'a line', 'below']])}
+            </div>
+            <div class="pptx-box">
+              <div class="pptx-box-label">Verb + object + preposition + noun phrase</div>
+              <p class="pptx-body">Name the reference point so students can find it.</p>
+              ${instructionRows([['', 'Write', 'your name', 'in the box'], ['', 'Draw', 'a line', 'below the title']])}
+            </div>
+          </div>
+          <p class="pptx-body"><strong>Direction</strong> &bull; Move the marker <u>upwards</u>. Move the marker <u>towards the top of the chart</u>.</p>
+        </div>`,
     },
-    {
-      num: 6,
-      short: 'Check Understanding',
-      title: 'Check Before Students Start',
-      subtitle: 'Ask learners to recall a step, show an action, or describe how they will check their work.',
-      render: () => `
-        <div class="pptx-box pptx-box--soft">
-          <div class="pptx-box-label">Questions That Reveal What Students Understood</div>
-          ${renderInstructionExamples([
-            'What do you draw before you label the axes?',
-            'Show me where the zero goes.',
-            'What tells you how tall each bar should be?',
-          ])}
-          <p class="pptx-body">If an answer shows confusion, model that step again and ask a student to show the action.</p>
+    subjectSlide(6, 'Mathematics', 'Mathematics • Mark a Number Line',
+      'Ask students to use the distance between ticks to check the position of each number.',
+      [
+        ['First,', 'write', 'zero', 'under the middle tick'],
+        ['Then,', 'write', 'one', 'under the next tick to the right'],
+        ['Finally,', 'write', 'minus one', 'under the next tick to the left of zero'],
+      ], 'One unit between ticks', `
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin:56px 0 24px;font-size:1.3rem;color:var(--dark-blue)">
+          ${['', '−1', '0', '1', ''].map(value => `
+            <div style="border-top:2px solid var(--brand-primary)">
+              <div style="margin:-12px auto 6px;width:2px;height:22px;background:var(--brand-primary)"></div>
+              <strong>${value}</strong>
+            </div>`).join('')}
         </div>
-      `,
-    },
+        <p class="pptx-body" style="text-align:center">← smaller &nbsp; &nbsp; larger →</p>`),
+    subjectSlide(7, 'Geography', 'Geography • Draw a Sketch Map',
+      'Give students a blank square map. Use compass directions to describe the position of each landmark.',
+      [
+        ['First,', 'mark', 'the school', 'in the centre of the map'],
+        ['Next,', 'draw', 'a park', 'north of the school'],
+        ['Finally,', 'add', 'a river', 'east of the school'],
+      ], 'Sketch map • North ↑', `
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,56px);text-align:center;align-items:center;background:var(--accent-yellow-soft);border:1px solid var(--border-subtle);border-radius:var(--radius-md)">
+          <strong style="grid-column:2;background:var(--accent-green-soft);color:var(--dark-blue);padding:8px;border-radius:var(--radius-md)">Park</strong>
+          <strong style="grid-area:2/2;color:var(--accent-magenta)">■ School</strong>
+          <strong style="grid-area:1/3/4/4;justify-self:center;writing-mode:vertical-rl;padding:12px 4px;background:var(--brand-mid);color:var(--dark-blue)">River</strong>
+        </div>`),
+    subjectSlide(8, 'Science', 'Science • Label Two Liquid Layers',
+      'Show students a diagram of oil and water after the liquids have settled. Ask them to label the layers.',
+      [
+        ['First,', 'draw', 'a horizontal line', 'across the middle of the beaker'],
+        ['Next,', 'write', '“oil”', 'above the line'],
+        ['Finally,', 'write', '“water”', 'below the line'],
+      ], 'Oil and water at rest', `
+        <div style="width:60%;margin:20px auto 0;padding-top:22px;text-align:center;border:1px solid var(--brand-primary);border-top:0;border-radius:0 0 16px 16px;overflow:hidden;color:var(--dark-blue)">
+          <div style="background:var(--accent-yellow);padding:24px"><strong>Oil</strong></div>
+          <div style="background:var(--brand-mid);border-top:1px solid var(--dark-blue);padding:24px"><strong>Water</strong></div>
+        </div>`),
+    subjectSlide(9, 'English', 'English • Mark the Parts of a Sentence',
+      'Write “Birds build nests.” on the board. Ask students to identify who acts, the action, and its object.',
+      [
+        ['First,', 'draw', 'a line', 'under the subject'],
+        ['Then,', 'draw', 'a circle', 'around the verb'],
+        ['Finally,', 'put', 'brackets', 'around the object'],
+      ], 'Annotated sentence', `
+        <div style="display:flex;justify-content:space-evenly;align-items:center;text-align:center;margin:42px 0;color:var(--dark-blue)">
+          <div><strong style="text-decoration:underline;text-underline-offset:5px">Birds</strong><p class="pptx-body" style="margin-top:20px">subject</p></div>
+          <div><strong style="border:1px solid var(--accent-magenta);border-radius:50%;padding:8px">build</strong><p class="pptx-body" style="margin-top:20px">verb</p></div>
+          <div><strong>[nests].</strong><p class="pptx-body" style="margin-top:20px">object</p></div>
+        </div>`),
     {
-      num: 7,
-      short: 'Teach the Skill',
-      title: 'Teach Students to Give Instructions',
-      subtitle: 'Move from a shared model to instructions that students can write and deliver independently.',
+      num: 10,
+      short: 'Teach It',
+      title: 'Let Students Give the Instructions',
+      subtitle: 'Choose a diagram from your subject. Keep it hidden from the student who will draw it.',
       render: () => `
-        <div class="pptx-two-col">
-          <div class="pptx-box pptx-box--soft">
-            <div class="pptx-box-label">Model and Write Together</div>
-            <p class="pptx-body">Have students identify the goal, circle command verbs, and underline sequence markers in the bar graph model.</p>
-            <p class="pptx-body">Give the class the steps for measuring a pencil out of order. Agree on the correct order and add a missing detail together.</p>
+        <div class="pptx-mini-stack">
+          <div class="pptx-two-col">
+            <div class="pptx-box pptx-box--soft">
+              <div class="pptx-box-label">Teacher • Model and prompt</div>
+              <p class="pptx-body">Model the first step. Ask students to identify the verb and the place phrase. Cover the model and give pairs a new diagram.</p>
+              <p class="pptx-lead">“Which word tells us what to do? Which words tell us where?”</p>
+            </div>
+            <div class="pptx-box">
+              <div class="pptx-box-label">Student A • Give three steps</div>
+              <p class="pptx-body"><strong>First,</strong> draw ___ in the centre of ___.</p>
+              <p class="pptx-body"><strong>Next,</strong> place ___ above ___.</p>
+              <p class="pptx-body"><strong>Finally,</strong> write ___ beside ___.</p>
+              <p class="pptx-body">Change the verbs and locations to fit your diagram.</p>
+            </div>
           </div>
           <div class="pptx-box">
-            <div class="pptx-box-label">Write, Test, and Revise</div>
-            <p class="pptx-body">Each student writes a short procedure for a familiar task. A partner follows the spoken steps using only the details given.</p>
-            <p class="pptx-body">The partner marks where they paused or guessed. The writer revises that step, and the pair tries again with roles swapped.</p>
+            <div class="pptx-box-label">Student B • Draw, compare, and ask</div>
+            <p class="pptx-body">Follow the spoken steps. Compare the two diagrams. If a detail differs, ask “Where exactly should I put it?” Have your partner revise that step. Swap roles and try again.</p>
           </div>
-        </div>
-      `,
-    },
-    {
-      num: 8,
-      short: 'Practice & Feedback',
-      title: 'Rehearse an Instruction and Improve It',
-      subtitle: 'Work in pairs. Take turns giving and following a procedure from your subject.',
-      render: () => `
-        <div class="pptx-two-col">
-          <div class="pptx-box pptx-box--soft">
-            <div class="pptx-box-label">Teacher Rehearsal</div>
-            <p class="pptx-body">Choose a task such as finding evidence in a passage or measuring a line. State the goal and materials, give three to five steps, and ask one question that checks what the listener will do.</p>
-            <p class="pptx-body">Revise one step after hearing which action or detail your partner had to guess.</p>
-          </div>
-          <div class="pptx-box">
-            <div class="pptx-box-label">Feedback Checklist</div>
-            <ul class="pptx-body">
-              <li>I knew the goal and materials before starting.</li>
-              <li>The action verbs and order were clear.</li>
-              <li>I could do each step without guessing.</li>
-              <li>I knew how to check the finished result.</li>
-            </ul>
-            <p class="pptx-body">Use the same checklist when students test each other’s instructions.</p>
-          </div>
-        </div>
-      `,
+        </div>`,
     },
   ];
 

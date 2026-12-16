@@ -1829,7 +1829,11 @@
         if (text) {
           stopPlayback();
           const token = ++state.playbackToken;
-          speakWithWebSpeech({ id: 'inline-lesson', en: text }, token);
+          const row = speakTextBtn.closest('.pptx-sentence-row');
+          row?.classList.add('is-speaking');
+          speakWithWebSpeech({ id: 'inline-lesson', en: text }, token, () => {
+            row?.classList.remove('is-speaking');
+          });
         }
         return;
       }

@@ -943,19 +943,24 @@
       </div>`;
   }
 
-  function writingSlide(num, short, title, task, panels) {
+  function writingSlide(num, short, title, task, panels, answers) {
     return {
       num, short, title, subtitle: task,
-      render: (lesson) => `
+      render: () => `
         <div class="pptx-mini-stack">
           <div class="pptx-pillars-3">
             ${panels.map(([description, shapes], i) =>
               diagramPanel(`<strong>Step ${i + 1}</strong>`, description, shapes)
             ).join('')}
           </div>
-          <label class="pptx-body" for="instructionDraft">Write one command per picture. Use transitions and specify how or where to act.</label>
-          <textarea class="pptx-box pptx-body" id="instructionDraft" data-instruction-draft="${num}"
-            rows="3" style="font-family:inherit;resize:vertical;min-height:100px" placeholder="First, …&#10;Next, …&#10;Finally, …">${esc(lesson.instructionDrafts[num] || '')}</textarea>
+          <p class="pptx-body">Write one command per picture. Use transitions and specify how or where to act.</p>
+          <button type="button" class="practice-btn-ghost" style="align-self:flex-start"
+            aria-expanded="false" aria-controls="instructionAnswers">Show sample answers</button>
+          <div id="instructionAnswers" class="pptx-box pptx-box--soft" hidden>
+            ${answers.map(([transition, command]) => `
+              <p class="pptx-body"><span class="hl-blue">${esc(transition)}</span> ${esc(command)}</p>
+            `).join('')}
+          </div>
         </div>`,
     };
   }
@@ -1193,6 +1198,10 @@
         ['An empty square', square],
         ['A diagonal from the bottom left to the top right', square + diagonal],
         ['The upper left triangle is shaded', square + '<path d="M51 13H129L51 91Z" fill="var(--brand-primary)" stroke="none"/>' + diagonal],
+      ], [
+        ['First,', 'draw a square.'],
+        ['Next,', 'draw a diagonal from the bottom left corner to the top right corner.'],
+        ['Finally,', 'shade the triangle above the diagonal evenly.'],
       ]),
     writingSlide(13, 'Science Practice', 'Write Instructions • Plant a Seed',
       'Write a short procedure for a gardening club. Include an adverb to describe how to water the soil.', [
@@ -1202,12 +1211,20 @@
           <g fill="var(--brand-primary)" stroke="none">
             <path d="M72 20q-12 18 0 18t0-18M91 6q-12 18 0 18t0-18M109 20q-12 18 0 18t0-18"/>
           </g>`],
+      ], [
+        ['First,', 'fill the pot with soil to just below the rim.'],
+        ['Next,', 'plant one seed just below the surface of the soil.'],
+        ['Finally,', 'water the soil gently so the seed stays in place.'],
       ]),
     writingSlide(14, 'Graph Practice', 'Write Instructions • Compare Two Scores',
       'Help a partner recreate this graph without seeing it. Specify the scale, the categories and the height of each bar.', [
         ['Axes with categories A and B and a scale from zero to four in twos', axes],
         ['A bar for A reaches two', axes + barA],
         ['A second bar for B reaches four', axes + barA + '<rect x="110" y="24" width="30" height="59" fill="var(--accent-magenta)" stroke="none"/>'],
+      ], [
+        ['First,', 'draw the axes with A and B along the bottom and 0, 2 and 4 up the left side.'],
+        ['Next,', 'draw a bar from 0 to 2 above A.'],
+        ['Finally,', 'draw a bar of the same width from 0 to 4 above B.'],
       ]),
   ];
 

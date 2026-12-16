@@ -125,7 +125,6 @@
       completed: false,
     },
     lesson: {
-      instructionDrafts: {},
       deckId: 'acad-math',
       slideIndex: 0,
       exampleIndex: 0,
@@ -1685,7 +1684,6 @@
         (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
         !dom.academicLesson.hidden &&
         document.activeElement.tagName !== 'INPUT' &&
-        document.activeElement.tagName !== 'TEXTAREA' &&
         document.activeElement.tagName !== 'SELECT'
       ) {
         const decks = window.CLASSTALK_ACADEMIC_DECKS || {};
@@ -1818,12 +1816,16 @@
     });
 
     // Academic Lesson slide interactions (delegated)
-    dom.academicLesson.addEventListener('input', (e) => {
-      const slide = e.target.dataset.instructionDraft;
-      if (slide) state.lesson.instructionDrafts[slide] = e.target.value;
-    });
-
     dom.academicLesson.addEventListener('click', (e) => {
+      const answerButton = e.target.closest('[aria-controls="instructionAnswers"]');
+      if (answerButton) {
+        const answers = document.getElementById('instructionAnswers');
+        answers.hidden = !answers.hidden;
+        answerButton.setAttribute('aria-expanded', String(!answers.hidden));
+        answerButton.textContent = answers.hidden ? 'Show sample answers' : 'Hide sample answers';
+        return;
+      }
+
       const speakBtn = e.target.closest('[data-lesson-speak]');
       if (speakBtn) {
         handlePhraseSpeakToggle(speakBtn.dataset.lessonSpeak);

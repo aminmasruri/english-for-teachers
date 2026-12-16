@@ -900,6 +900,188 @@
     },
   ];
 
+  /* =========================================================
+     MODULE 4: THE LANGUAGE OF INSTRUCTION
+     ========================================================= */
+  function renderInstructionExamples(examples) {
+    return `
+      <div class="pptx-sentence-list">
+        ${examples.map((example) => `
+          <div class="pptx-sentence-row">
+            ${speakBtnHtml(null, example)}
+            <p class="pptx-sentence-text">${esc(example)}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  const INSTRUCTION_SLIDES = [
+    {
+      num: 1,
+      short: 'Title',
+      isCover: true,
+      title: 'The Language of Instruction',
+      render: () => `
+        <div class="slide-cover-wrap">
+          <span class="slide-cover-kicker">Academic English &bull; CALP</span>
+          <h1 class="slide-cover-title">The Language of Instruction</h1>
+          <p class="slide-cover-sub">Give clear step-by-step instructions and teach students to write, deliver, and revise procedures of their own.</p>
+        </div>
+      `,
+    },
+    {
+      num: 2,
+      short: 'Plan a Procedure',
+      title: 'Plan a Procedure Others Can Follow',
+      subtitle: 'State what to make or do, what learners need, and how they can check the result.',
+      render: () => `
+        <div class="pptx-two-col">
+          <div class="pptx-box pptx-box--soft">
+            <div class="pptx-box-label">Procedure Checklist</div>
+            <ol class="pptx-body">
+              <li>Name the goal or final product.</li>
+              <li>List the materials and any setup.</li>
+              <li>Put the actions in the order they must happen.</li>
+              <li>Describe what a finished result should look like.</li>
+            </ol>
+          </div>
+          <div class="pptx-box">
+            <div class="pptx-box-label">Example &bull; Bar Graph</div>
+            <p class="pptx-body"><strong>Goal</strong> &mdash; Compare survey results in a bar graph.</p>
+            <p class="pptx-body"><strong>Materials</strong> &mdash; A tally table, graph paper, a pencil, and a ruler.</p>
+            <p class="pptx-body"><strong>Success check</strong> &mdash; Each bar matches its tally, and both axes have labels.</p>
+          </div>
+        </div>
+      `,
+    },
+    {
+      num: 3,
+      short: 'Action Verbs',
+      title: 'Start Each Step With an Action Verb',
+      subtitle: 'Use the base form of the verb. Give each step one main action and name exactly what it acts on.',
+      render: () => `
+        <div class="pptx-box pptx-box--soft">
+          <div class="pptx-box-label">Imperative &bull; Verb + Object + Detail</div>
+          ${renderInstructionExamples([
+            'Draw two axes on the graph paper.',
+            'Label the vertical axis “Number of votes.”',
+            'Record the length in centimetres.',
+            'Do not round the answer until the final step.',
+          ])}
+        </div>
+      `,
+    },
+    {
+      num: 4,
+      short: 'Link Steps',
+      title: 'Show Order, Timing, and Conditions',
+      subtitle: 'Use sequence markers to guide the listener. Add a time or condition where it affects what to do.',
+      render: () => `
+        <div class="pptx-two-col">
+          <div class="pptx-box pptx-box--soft">
+            <div class="pptx-box-label">Sequence</div>
+            ${renderInstructionExamples([
+              'First, read the question.',
+              'Next, underline the key information.',
+              'Then, write your calculation.',
+              'Finally, check your answer.',
+            ])}
+          </div>
+          <div class="pptx-box">
+            <div class="pptx-box-label">Timing and Conditions</div>
+            ${renderInstructionExamples([
+              'Before you measure the line, align the zero mark with one end.',
+              'Wait until the timer rings.',
+              'If the values differ, measure the line again.',
+            ])}
+          </div>
+        </div>
+      `,
+    },
+    {
+      num: 5,
+      short: 'Worked Model',
+      title: 'Model a Complete Procedure',
+      subtitle: 'Use a completed example to show the goal. Then demonstrate each action as you say it.',
+      render: () => `
+        <div class="pptx-box">
+          <div class="pptx-box-label">Turn a Tally Table Into a Bar Graph</div>
+          ${renderInstructionExamples([
+            'First, draw a horizontal axis and a vertical axis.',
+            'Next, write the category names along the horizontal axis.',
+            'Mark the number of votes on the vertical axis in equal intervals, starting at zero.',
+            'Then, draw one bar per category up to its total in the tally table.',
+            'Finally, label both axes and give the graph a title.',
+          ])}
+          <p class="pptx-body"><strong>Check</strong> &mdash; Point to each bar and compare its height with the tally.</p>
+        </div>
+      `,
+    },
+    {
+      num: 6,
+      short: 'Check Understanding',
+      title: 'Check Before Students Start',
+      subtitle: 'Ask learners to recall a step, show an action, or describe how they will check their work.',
+      render: () => `
+        <div class="pptx-box pptx-box--soft">
+          <div class="pptx-box-label">Questions That Reveal What Students Understood</div>
+          ${renderInstructionExamples([
+            'What do you draw before you label the axes?',
+            'Show me where the zero goes.',
+            'What tells you how tall each bar should be?',
+          ])}
+          <p class="pptx-body">If an answer shows confusion, model that step again and ask a student to show the action.</p>
+        </div>
+      `,
+    },
+    {
+      num: 7,
+      short: 'Teach the Skill',
+      title: 'Teach Students to Give Instructions',
+      subtitle: 'Move from a shared model to instructions that students can write and deliver independently.',
+      render: () => `
+        <div class="pptx-two-col">
+          <div class="pptx-box pptx-box--soft">
+            <div class="pptx-box-label">Model and Write Together</div>
+            <p class="pptx-body">Have students identify the goal, circle command verbs, and underline sequence markers in the bar graph model.</p>
+            <p class="pptx-body">Give the class the steps for measuring a pencil out of order. Agree on the correct order and add a missing detail together.</p>
+          </div>
+          <div class="pptx-box">
+            <div class="pptx-box-label">Write, Test, and Revise</div>
+            <p class="pptx-body">Each student writes a short procedure for a familiar task. A partner follows the spoken steps using only the details given.</p>
+            <p class="pptx-body">The partner marks where they paused or guessed. The writer revises that step, and the pair tries again with roles swapped.</p>
+          </div>
+        </div>
+      `,
+    },
+    {
+      num: 8,
+      short: 'Practice & Feedback',
+      title: 'Rehearse an Instruction and Improve It',
+      subtitle: 'Work in pairs. Take turns giving and following a procedure from your subject.',
+      render: () => `
+        <div class="pptx-two-col">
+          <div class="pptx-box pptx-box--soft">
+            <div class="pptx-box-label">Teacher Rehearsal</div>
+            <p class="pptx-body">Choose a task such as finding evidence in a passage or measuring a line. State the goal and materials, give three to five steps, and ask one question that checks what the listener will do.</p>
+            <p class="pptx-body">Revise one step after hearing which action or detail your partner had to guess.</p>
+          </div>
+          <div class="pptx-box">
+            <div class="pptx-box-label">Feedback Checklist</div>
+            <ul class="pptx-body">
+              <li>I knew the goal and materials before starting.</li>
+              <li>The action verbs and order were clear.</li>
+              <li>I could do each step without guessing.</li>
+              <li>I knew how to check the finished result.</li>
+            </ul>
+            <p class="pptx-body">Use the same checklist when students test each other’s instructions.</p>
+          </div>
+        </div>
+      `,
+    },
+  ];
+
   window.CLASSTALK_ACADEMIC_DECKS = {
     'acad-def': {
       id: 'acad-def',
@@ -918,6 +1100,12 @@
       kicker: 'Academic English • CALP',
       name: 'The Language of Mathematical Operations',
       slides: MATH_SLIDES,
+    },
+    'acad-instruction': {
+      id: 'acad-instruction',
+      kicker: 'Academic English • CALP',
+      name: 'The Language of Instruction',
+      slides: INSTRUCTION_SLIDES,
     },
   };
 })();

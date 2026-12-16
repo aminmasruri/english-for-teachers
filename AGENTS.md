@@ -10,6 +10,7 @@ It consists of two distinct modules plus an interactive practice studio:
    - *The Language of Definition* (`acad-def`)
    - *The Language of Description* (`acad-desc`)
    - *The Language of Mathematical Operations* (`acad-math`)
+   - *The Language of Instruction* (`acad-instruction`) — Step-by-step procedures, classroom delivery, and student practice in writing, giving, and revising instructions.
 2. **Phrasebook (BICS / Classroom English):**
    - Strictly **3 Parts, 18 Sections (`1.1`–`3.5`), 509 bilingual expressions** (English & Bahasa Indonesia).
 3. **Practice & Flashcards (`practice`):**
@@ -21,7 +22,7 @@ It consists of two distinct modules plus an interactive practice studio:
 - `index.html` — Main app shell, sidebar navigation, top toolbar, and static containers. Uses relative paths only.
 - `css/styles.css` — All styles and `:root` design tokens (Open Sans font, brand blue/magenta/green/yellow/coral palette).
 - `js/app.js` — Core UI state, sidebar routing, search, bookmarks (`localStorage`), MP3 + Web Speech audio engine, Practice Studio, and slide deck renderer.
-- `js/academic-lessons.js` — Slide definitions for `acad-def`, `acad-desc`, and `acad-math`.
+- `js/academic-lessons.js` — Slide definitions for `acad-def`, `acad-desc`, `acad-math`, and `acad-instruction`. The instruction deck uses the existing Web Speech path for its slide examples. Its sidebar entry is in `index.html`.
 - `js/practice-data.js` — Situation prompts for all 60 Phrasebook subsections + Academic Math subsections, and the 5-stage simulator blueprint.
 - `data/phrases.json` — Canonical structured dataset (`parts` for Phrasebook Parts 1–3, `academicModules` for Academic English audio items).
 - `data/phrases.js` — Synchronous browser bundle (`window.CLASSTALK_DATA = ...;`) generated alongside `data/phrases.json` so `index.html` works directly via `file://` without CORS errors. **Always keep `data/phrases.json` and `data/phrases.js` in sync.**
